@@ -1,8 +1,18 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #1a1410;
+  /* Night-yard palette: warm asphalt black, cream type, metal gold, and a
+     sunset ember taken from the hero photo. */
+  --background: #0b0806;
+  --foreground: #f5ecd7;
+  --ink-1: #120d0a;
+  --ink-2: #1a1410;
+  --line: rgba(245, 226, 190, 0.1);
+  --line-strong: rgba(245, 226, 190, 0.18);
+  --muted: #a8998a;
+  --ember: #ff7a2f;
 
   /* Drive In brand palette — derived from the logo (warm brown + cream) */
   --brand-brown: #5a3a1f;
@@ -10,55 +20,6 @@
   --brand-gold: #c9962b;
   --brand-gold-light: #e0b34a;
   --brand-cream: #f5f0e6;
-  /* Gold as a METAL, not a flat colour: champagne specular where the light
-     lands, bronze core shadow, warm bounce, dark contact edge.
-
-     --gold-metal is for TYPE (painted through the glyphs by `.gold-text`).
-     Its stops are authored in em from the top of each line box so the ramp
-     lands on the letter band — cap line to baseline — whatever the line-height
-     (Heebo: cap ≈ 0.71em, baseline ≈ 0.95em into a 1.2em content box).
-     The flat ends paint the Hebrew overshoots (ל above, ן ך ף ץ ק below). */
-  --gold-band-top: 0.3em;
-  --gold-band-top: calc((1lh - 1.2em) / 2 + 0.21em);
-  --gold-metal:
-    linear-gradient(
-      102deg,
-      rgba(255, 250, 236, 0) 37%,
-      rgba(255, 250, 236, 0.2) 46%,
-      rgba(255, 250, 236, 0) 54%
-    ),
-    linear-gradient(
-      180deg,
-      #f5dfa4 0,
-      #f5dfa4 calc(var(--gold-band-top) + 0.03em),
-      #eecb80 calc(var(--gold-band-top) + 0.121em),
-      #e5b85a calc(var(--gold-band-top) + 0.254em),
-      #b98d3a calc(var(--gold-band-top) + 0.38em),
-      #e1b75a calc(var(--gold-band-top) + 0.47em),
-      #f0d892 calc(var(--gold-band-top) + 0.59em),
-      #d0a44c calc(var(--gold-band-top) + 0.673em),
-      #9c762c calc(var(--gold-band-top) + 0.73em),
-      #9c762c 100%
-    );
-  /* --gold-surface is the same metal for FILLED shapes — buttons, tags, dots.
-     A narrower band than the type ramp: these carry dark labels, so the plate
-     stays one readable value edge to edge instead of running into bronze. */
-  --gold-surface:
-    linear-gradient(
-      102deg,
-      rgba(255, 250, 236, 0) 34%,
-      rgba(255, 250, 236, 0.16) 45%,
-      rgba(255, 250, 236, 0) 56%
-    ),
-    linear-gradient(
-      180deg,
-      #ecca82 0%,
-      #dcaf58 26%,
-      #c69843 50%,
-      #d2a650 62%,
-      #dfb96a 82%,
-      #b68c3d 100%
-    );
 }
 
 @theme inline {
@@ -69,15 +30,136 @@
   --color-gold: var(--brand-gold);
   --color-gold-light: var(--brand-gold-light);
   --color-cream: var(--brand-cream);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-muted: var(--muted);
+  --color-ember: var(--ember);
+  --color-border: var(--line-strong);
+  --font-mono: var(--font-mono-latin), ui-monospace, monospace;
   --font-sans: var(--font-heebo), "Heebo", system-ui, -apple-system, "Segoe UI",
     Arial, sans-serif;
-}
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-shiny-text: shiny-text 8s infinite;
+  --animate-shine: shine var(--duration) infinite linear;
+  --animate-ripple: ripple var(--duration,2s) ease calc(var(--i, 0)*.2s) infinite;
+  --animate-meteor: meteor 5s linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+    }
+  15%, 35% {
+    transform: translateZ(0) rotate(90deg);
+    }
+  65%, 85% {
+    transform: translateZ(0) rotate(270deg);
+    }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+    }
+  }
+  @keyframes shiny-text {
+  0%, 90%, 100% {
+    background-position: calc(-100% - var(--shiny-width)) 0;
+    }
+  30%, 60% {
+    background-position: calc(100% + var(--shiny-width)) 0;
+    }
+  }
+  @keyframes shine {
+  0% {
+    background-position: 0% 0%;
+    }
+  50% {
+    background-position: 100% 100%;
+    }
+  to {
+    background-position: 0% 0%;
+    }
+  }
+  @keyframes ripple {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    }
+  50% {
+    transform: translate(-50%, -50%) scale(0.9);
+    }
+  }
+  @keyframes meteor {
+  0% {
+    transform: rotate(var(--angle)) translateX(0);
+    opacity: 1;
+    }
+  70% {
+    opacity: 1;
+    }
+  100% {
+    transform: rotate(var(--angle)) translateX(-500px);
+    opacity: 0;
+    }
+  }
+  --animate-aurora: aurora 8s ease-in-out infinite alternate;
+  --animate-gradient: gradient 8s linear infinite
+;
+  @keyframes aurora {
+  0% {
+    background-position: 0% 50%;
+    transform: rotate(-5deg) scale(0.9);
+    }
+  25% {
+    background-position: 50% 100%;
+    transform: rotate(5deg) scale(1.1);
+    }
+  50% {
+    background-position: 100% 50%;
+    transform: rotate(-3deg) scale(0.95);
+    }
+  75% {
+    background-position: 50% 0%;
+    transform: rotate(3deg) scale(1.05);
+    }
+  100% {
+    background-position: 0% 50%;
+    transform: rotate(-5deg) scale(0.9);
+    }
+  }
+  @keyframes gradient {
+  to {
+    background-position: var(--bg-size, 300%) 0;
+    }
+  }}
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-heebo), "Heebo", system-ui, sans-serif;
@@ -119,115 +201,24 @@ body {
   animation: call-pulse 2.2s ease-out infinite;
 }
 
-/* Hero overlay gradient — mobile (vertical, darker at top behind copy) */
-.hero-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(15, 10, 5, 0.78) 0%,
-    rgba(15, 10, 5, 0.55) 45%,
-    rgba(15, 10, 5, 0.25) 100%
-  );
-}
-
-/* Desktop override — right-to-left fade so the truck on the left stays visible */
-@media (min-width: 768px) {
-  .hero-overlay {
-    background: linear-gradient(
-      270deg,
-      rgba(15, 10, 5, 0.85) 0%,
-      rgba(15, 10, 5, 0.55) 45%,
-      rgba(15, 10, 5, 0) 75%
-    );
-  }
-}
-
 /* ================================================================== */
 /*  Gold as metal — shared utilities                                  */
 /* ================================================================== */
 
-/* Gold-leaf TYPE. `color` stays as the flat fallback; the ramp is painted
-   through the glyphs only where background-clip: text is supported. One tile
-   per line (1lh) so multi-line text gets the ramp on every line, no-repeat
-   inside the tile so descenders never hit a second tile's champagne top.
-   The drop-shadow is the contact edge that seats the leaf on a photo — a
-   shadow, not text-stroke, because Heebo's Hebrew is drawn as overlapping
-   contours a stroke would outline inside the letter. */
-.gold-text,
-.hero-rotator__item {
-  color: var(--brand-gold-light);
-  background-image: var(--gold-metal);
-  background-repeat: repeat-y;
-  background-size: 100% 1.5em;
-  background-size: 100% 1lh;
-  filter:
-    drop-shadow(0 0 0.014em rgba(74, 44, 6, 0.55))
-    drop-shadow(0 0.014em 0.012em rgba(74, 44, 6, 0.45));
+/* Gold FILL for shapes (buttons, pills, badges) — Magic UI's animated
+   gradient (the `gradient` keyframe from Animated Gradient Text), in gold. */
+.gold-fill {
+  background-color: #e0b34a;
+  background-image: linear-gradient(90deg, #e0b34a, #f7d774, #fff3c4, #f7d774, #e0b34a);
+  background-size: 300% 100%;
+  animation: gradient 8s linear infinite;
 }
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .gold-text,
-  .hero-rotator__item {
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .gold-fill { animation: none; }
 }
-
-/* Plated SURFACE for filled shapes. Colour first so the flat token shows if
-   the image cannot paint. Hover darkens the ramp instead of swapping it — a
-   flat hover reads as the metal being replaced by paint. */
-.gold-surface {
-  background-color: var(--brand-gold);
-  background-image: var(--gold-surface);
-}
-.gold-surface:hover {
-  filter: brightness(0.93) saturate(1.04);
-}
-
-/* Forced colours hands the text the user's palette; clipping would eat it. */
+html.acc-no-motion .gold-fill { animation: none !important; }
 @media (forced-colors: active) {
-  .gold-text,
-  .hero-rotator__item {
-    background-image: none;
-    -webkit-text-fill-color: currentColor;
-    filter: none;
-  }
-  .gold-surface {
-    background-image: none;
-  }
-}
-
-/* Hero headline — gold sub-line that rolls through vehicle types.
-   A vertical ticker: the track scrolls one line at a time. A 4th item
-   (duplicate of the 1st) makes the loop seamless. Under reduced motion /
-   acc-no-motion the animation collapses and the first line stays shown. */
-.hero-rotator {
-  display: block;
-  height: 1.5em;
-  overflow: hidden;
-}
-.hero-rotator__track {
-  display: flex;
-  flex-direction: column;
-  animation: hero-roll 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-.hero-rotator__item {
-  height: 1.5em;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-@keyframes hero-roll {
-  0%, 28% {
-    transform: translateY(0);
-  }
-  33%, 61% {
-    transform: translateY(-1.5em);
-  }
-  66%, 94% {
-    transform: translateY(-3em);
-  }
-  100% {
-    transform: translateY(-4.5em);
-  }
+  .gold-fill { background-image: none; }
 }
 
 /* ================================================================== */
@@ -411,3 +402,93 @@ html.acc-cursor * {
       4 4,
     auto !important;
 }
+
+/* ================================================================== */
+/*  Redesign — night yard                                             */
+/* ================================================================== */
+
+::selection {
+  background: rgba(224, 179, 74, 0.35);
+  color: #fff;
+}
+
+/* Film grain over the whole canvas: keeps the dark from looking flat/digital. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero photo: slow push-in, like a drone holding on the yard at dusk. */
+@keyframes ken-burns {
+  from { transform: scale(1.12) translate3d(0, 1.5%, 0); }
+  to { transform: scale(1) translate3d(0, 0, 0); }
+}
+.ken-burns {
+  animation: ken-burns 14s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hazard / tow-tape stripe. */
+.hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #e0b34a 0 14px,
+    #0b0806 14px 28px
+  );
+}
+
+/* Ghost display type (footer wordmark, giant numerals): a fill that fades
+   out, not a stroke — Heebo's overlapping contours would show through one. */
+.text-outline {
+  color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    rgba(245, 226, 190, 0.13) 10%,
+    rgba(245, 226, 190, 0) 85%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Section eyebrow: mono index + Hebrew label. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--brand-gold-light);
+}
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand-gold));
+}
+
+/* Faint blueprint grid used behind sections. */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* FAQ disclosure animation. */
+details[open] .faq-body {
+  animation: faq-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns { animation: none; }
+}
+html.acc-no-motion .ken-burns { animation: none !important; }

@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "הצהרת נגישות",
   description:
-    "הצהרת הנגישות של אתר דרייב אין ס.ע – רמת ההנגשה, אופן השימוש בתפריט הנגישות, מגבלות ידועות ופרטי רכז הנגישות לפנייה ובקשות.",
+    "הצהרת הנגישות של אתר דרייב אין ס.ע: רמת ההנגשה, אופן השימוש בתפריט הנגישות, מגבלות ידועות ופרטי רכז הנגישות לפנייה ובקשות.",
   alternates: { canonical: "/accessibility" },
 };
 
@@ -24,11 +24,11 @@ function Section({
 }) {
   return (
     <section className="mt-10">
-      <h2 className="text-xl md:text-2xl font-extrabold text-[var(--brand-brown-dark)]">
+      <h2 className="text-xl md:text-2xl font-extrabold text-foreground">
         {title}
       </h2>
-      <div className="gold-divider mt-3 w-16" />
-      <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-stone-700">
+      <div className="mt-3 h-px w-16 bg-gradient-to-l from-gold to-transparent" />
+      <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-foreground/70">
         {children}
       </div>
     </section>
@@ -37,22 +37,22 @@ function Section({
 
 export default function AccessibilityStatement() {
   return (
-    <main id="main-content" className="flex-1 bg-stone-50">
+    <main id="main-content" className="flex-1 bg-background">
       {/* Top bar */}
-      <header className="border-b border-stone-200 bg-white">
+      <header className="border-b border-line bg-ink-1">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3 md:px-8">
-          <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="דרייב אין – חזרה לדף הבית">
+          <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="דרייב אין, חזרה לדף הבית">
             <Image
-              src="/images/logo.JPG"
+              src="/images/logo-light.png"
               alt="Drive In ס.ע"
-              width={140}
-              height={56}
-              className="h-11 w-auto"
+              width={1132}
+              height={261}
+              className="h-6 w-auto"
             />
           </Link>
           <Link
             href="/"
-            className="rounded-md bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-stone-800"
+            className="gold-fill rounded-full px-5 py-2.5 text-sm font-bold text-stone-950 transition hover:-translate-y-0.5"
           >
             חזרה לדף הבית
           </Link>
@@ -60,14 +60,14 @@ export default function AccessibilityStatement() {
       </header>
 
       <article className="mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
-        <p className="text-sm font-semibold uppercase tracking-widest gold-text">
+        <p className="eyebrow">
           נגישות
         </p>
-        <h1 className="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight text-stone-900">
+        <h1 className="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
           הצהרת נגישות
         </h1>
-        <div className="gold-divider mt-4 w-24" />
-        <p className="mt-5 text-[17px] leading-relaxed text-stone-700">
+        <div className="mt-4 h-px w-24 bg-gradient-to-l from-gold to-transparent" />
+        <p className="mt-5 text-[17px] leading-relaxed text-foreground/70">
           חברת <strong>דרייב אין ס.ע בע״מ</strong> רואה חשיבות רבה במתן שירות
           שוויוני לכלל הלקוחות, ופועלת להנגשת האתר שלה כדי לאפשר שימוש נוח ויעיל
           גם לאנשים עם מוגבלות. אנו משקיעים מאמצים ומשאבים בהנגשת האתר מתוך
@@ -77,7 +77,7 @@ export default function AccessibilityStatement() {
         <Section title="רמת ההנגשה באתר">
           <p>
             האתר הונגש בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות
-            נגישות לשירות), התשע״ג–2013, ועומד בדרישות התקן הישראלי{" "}
+            נגישות לשירות), התשע״ג 2013, ועומד בדרישות התקן הישראלי{" "}
             <strong>ת״י 5568</strong> לנגישות תכנים באינטרנט ברמה{" "}
             <strong>AA</strong>, המבוסס על הנחיות <strong>WCAG 2.0</strong>{" "}
             הבינלאומיות.
@@ -108,7 +108,7 @@ export default function AccessibilityStatement() {
           </p>
           <p>
             בנוסף, האתר תומך בניווט מלא באמצעות מקלדת (מקש <kbd>Tab</kbd>{" "}
-            למעבר בין הרכיבים ו־<kbd>Enter</kbd> להפעלה), כולל קישור “דילוג
+            למעבר בין הרכיבים ו<kbd>Enter</kbd> להפעלה), כולל קישור “דילוג
             לתוכן” המופיע בלחיצה על <kbd>Tab</kbd> בתחילת העמוד, ומותאם לטכנולוגיות
             מסייעות וקוראי מסך.
           </p>
@@ -127,7 +127,7 @@ export default function AccessibilityStatement() {
           </p>
         </Section>
 
-        <Section title="פניות בנושא נגישות – רכז הנגישות">
+        <Section title="פניות בנושא נגישות: רכז הנגישות">
           <p>
             נתקלתם בבעיה בנושא נגישות באתר? יש לכם הצעה לשיפור או בקשה? נשמח לקבל
             את פנייתכם. ניתן ליצור קשר עם רכז הנגישות של החברה בכל אחת מהדרכים
@@ -135,31 +135,31 @@ export default function AccessibilityStatement() {
           </p>
           <ul className="mt-2 space-y-2.5">
             <li>
-              <span className="font-semibold text-stone-900">טלפון:</span>{" "}
+              <span className="font-semibold text-foreground">טלפון:</span>{" "}
               <a
                 href={`tel:${PHONE_TEL}`}
-                className="font-semibold text-[var(--brand-brown)] underline underline-offset-2"
+                className="font-semibold text-gold-light underline underline-offset-2"
               >
                 {PHONE}
               </a>
             </li>
             <li>
-              <span className="font-semibold text-stone-900">דוא״ל:</span>{" "}
+              <span className="font-semibold text-foreground">דוא״ל:</span>{" "}
               <a
                 href={`mailto:${EMAIL}`}
-                className="font-semibold text-[var(--brand-brown)] underline underline-offset-2 break-all"
+                className="font-semibold text-gold-light underline underline-offset-2 break-all"
               >
                 {EMAIL}
               </a>
             </li>
             <li>
-              <span className="font-semibold text-stone-900">כתובת:</span>{" "}
+              <span className="font-semibold text-foreground">כתובת:</span>{" "}
               {ADDRESS}
             </li>
           </ul>
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-foreground/50">
             בפנייתכם נשמח שתפרטו את הבעיה שבה נתקלתם, את העמוד שבו אירעה, ואת
-            סוג הדפדפן והמכשיר שבהם השתמשתם – פרטים אלו יסייעו לנו לטפל בפנייה
+            סוג הדפדפן והמכשיר שבהם השתמשתם, פרטים אלו יסייעו לנו לטפל בפנייה
             במהירות וביעילות.
           </p>
         </Section>
@@ -168,10 +168,10 @@ export default function AccessibilityStatement() {
           <p>הצהרת נגישות זו עודכנה לאחרונה בתאריך {UPDATED}.</p>
         </Section>
 
-        <div className="mt-12 border-t border-stone-200 pt-8">
+        <div className="mt-12 border-t border-line pt-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-md bg-[var(--brand-brown)] px-6 py-3 font-semibold text-white transition-colors hover:bg-[var(--brand-brown-dark)]"
+            className="gold-fill inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold text-stone-950 transition hover:-translate-y-0.5"
           >
             חזרה לדף הבית
           </Link>
